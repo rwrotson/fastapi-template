@@ -1,8 +1,10 @@
 from dataclasses import dataclass
+from typing import final
 
 from fastapi import HTTPException
 
 
+@final
 @dataclass(frozen=True)
 class Principal:
     """An authenticated subject supplied by a future auth implementation."""

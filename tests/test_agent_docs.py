@@ -1,13 +1,24 @@
 import re
 from pathlib import Path
+from typing import Final
 
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
-GUIDES = [ROOT / "AGENTS.md", *sorted((ROOT / "docs" / "agents").rglob("*.md"))]
-PATH_PREFIXES = ("src/", "tests/", "docs/", "migrations/", ".claude/", ".github/")
-LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
-CODE_SPAN = re.compile(r"`([^`\s]+)`")
+ROOT: Final[Path] = Path(__file__).resolve().parent.parent
+GUIDES: Final[tuple[Path, ...]] = (
+    ROOT / "AGENTS.md",
+    *sorted((ROOT / "docs" / "agents").rglob("*.md")),
+)
+PATH_PREFIXES: Final[tuple[str, ...]] = (
+    "src/",
+    "tests/",
+    "docs/",
+    "migrations/",
+    ".claude/",
+    ".github/",
+)
+LINK: Final[re.Pattern[str]] = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+CODE_SPAN: Final[re.Pattern[str]] = re.compile(r"`([^`\s]+)`")
 
 
 def _references(guide: Path) -> list[tuple[str, Path]]:

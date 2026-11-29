@@ -1,7 +1,7 @@
 from collections.abc import AsyncIterator
 from contextlib import AsyncExitStack, asynccontextmanager
 from importlib.metadata import version
-from typing import TypedDict
+from typing import Final, TypedDict
 
 import structlog
 from fastapi import FastAPI
@@ -23,7 +23,7 @@ from app.core.middleware import RequestMiddleware
 from app.core.telemetry import configure_tracing
 from app.infra.storage.base import StorageManager
 
-DISTRIBUTION = "fastapi-app"
+DISTRIBUTION: Final[str] = "fastapi-app"
 
 
 class State(TypedDict):

@@ -1,7 +1,7 @@
 import os
 import re
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Final
 
 import pytest
 from fastapi import Depends, FastAPI
@@ -14,7 +14,7 @@ from app.config.settings import env_fields
 from app.infra.storage.base import StorageManager
 from app.main import create_app
 
-ENV_EXAMPLE = Path(__file__).parents[2] / ".env.example"
+ENV_EXAMPLE: Final[Path] = Path(__file__).parents[2] / ".env.example"
 
 
 def add_probe(application: FastAPI) -> None:

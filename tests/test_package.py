@@ -2,12 +2,19 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from typing import Final
 
 import pytest
 
-OPTIONAL_DRIVERS = ("sqlalchemy", "psycopg", "redis", "pymongo", "clickhouse_connect")
+OPTIONAL_DRIVERS: Final[tuple[str, ...]] = (
+    "sqlalchemy",
+    "psycopg",
+    "redis",
+    "pymongo",
+    "clickhouse_connect",
+)
 
-PROBE = """
+PROBE: Final[str] = """
 import json, logging, sys
 import pydantic_settings
 import structlog
@@ -39,9 +46,9 @@ print(json.dumps({{
 """
 
 
-IMPORT_MODULE = "import {module}"
+IMPORT_MODULE: Final[str] = "import {module}"
 
-IMPORT_ALL = """
+IMPORT_ALL: Final[str] = """
 import importlib, pkgutil
 import app
 

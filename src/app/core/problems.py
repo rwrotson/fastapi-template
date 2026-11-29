@@ -1,12 +1,12 @@
 from collections.abc import Mapping
 from http import HTTPStatus
-from typing import Any
+from typing import Any, Final
 
 import structlog
 from pydantic import BaseModel
 from starlette.responses import JSONResponse
 
-PROBLEM_MEDIA_TYPE = "application/problem+json"
+PROBLEM_MEDIA_TYPE: Final[str] = "application/problem+json"
 
 
 class Problem(BaseModel):

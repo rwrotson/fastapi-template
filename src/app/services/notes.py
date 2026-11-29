@@ -1,11 +1,12 @@
 from dataclasses import dataclass
 from types import TracebackType
-from typing import Protocol, Self
+from typing import Protocol, Self, final
 from uuid import UUID, uuid4
 
 from app.services.errors import NotFoundError
 
 
+@final
 @dataclass(frozen=True, slots=True)
 class Note:
     """Represent a persisted note independently of its storage adapter."""
@@ -14,6 +15,7 @@ class Note:
     content: str
 
 
+@final
 class NoteNotFoundError(NotFoundError):
     """Identify a note requested by ID that does not exist."""
 

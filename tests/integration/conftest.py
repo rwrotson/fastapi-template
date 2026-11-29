@@ -1,8 +1,9 @@
 import os
+from typing import Final
 
 import pytest
 
-DSN_VARIABLE = "APP_POSTGRES_ORM__DSN"
+DSN_VARIABLE: Final[str] = "APP_POSTGRES_ORM__DSN"
 
 
 def pytest_configure(config: pytest.Config) -> None:

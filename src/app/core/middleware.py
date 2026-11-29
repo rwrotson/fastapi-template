@@ -1,4 +1,5 @@
 import time
+from typing import Final, final
 from uuid import UUID, uuid4
 
 import structlog
@@ -8,7 +9,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from app.core.metrics import HTTP_DURATION, HTTP_IN_PROGRESS, HTTP_REQUESTS
 from app.core.problems import problem_response
 
-QUIET_ROUTES = frozenset({"/live", "/ready", "/metrics"})
+QUIET_ROUTES: Final[frozenset[str]] = frozenset({"/live", "/ready", "/metrics"})
 
 
 def request_id_from_header(value: str | None) -> str:
@@ -30,6 +31,7 @@ def route_template(scope: Scope) -> str:
     return path if isinstance(path, str) else "unmatched"
 
 
+@final
 class RequestMiddleware:
     """Attach request IDs, record bounded-cardinality telemetry and contain unexpected errors."""
 

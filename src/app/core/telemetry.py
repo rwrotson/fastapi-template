@@ -1,3 +1,5 @@
+from typing import Final
+
 from fastapi import FastAPI
 from opentelemetry import trace
 from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
@@ -6,7 +8,7 @@ from opentelemetry.sdk.resources import SERVICE_NAME, Resource
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
 
-UNTRACED_URLS = "/live,/ready,/metrics"
+UNTRACED_URLS: Final[str] = "/live,/ready,/metrics"
 
 
 def configure_tracing(

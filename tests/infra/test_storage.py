@@ -1,4 +1,5 @@
 import asyncio
+from typing import Final
 from unittest.mock import AsyncMock
 
 import pytest
@@ -17,8 +18,10 @@ from app.infra.storage.base import (
 from app.main import create_app
 from tests.fakes import make_handle
 
-REDIS_SETTINGS = RedisSettings(dsn=SecretStr("redis://localhost"))
-RAW_SETTINGS = PostgresRawSettings(dsn=SecretStr("postgresql://localhost"))
+REDIS_SETTINGS: Final[RedisSettings] = RedisSettings(dsn=SecretStr("redis://localhost"))
+RAW_SETTINGS: Final[PostgresRawSettings] = PostgresRawSettings(
+    dsn=SecretStr("postgresql://localhost")
+)
 
 
 async def test_manager_opens_probes_and_closes(fake_backends: AsyncMock) -> None:

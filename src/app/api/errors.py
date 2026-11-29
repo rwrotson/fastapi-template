@@ -1,5 +1,6 @@
+from collections.abc import Mapping
 from http import HTTPStatus
-from typing import Any
+from typing import Any, Final
 
 from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
@@ -20,7 +21,7 @@ def problem_responses(*statuses: int) -> dict[int | str, dict[str, Any]]:
     }
 
 
-PROBLEM_RESPONSES = problem_responses(422, 500, 503)
+PROBLEM_RESPONSES: Final[dict[int | str, dict[str, Any]]] = problem_responses(422, 500, 503)
 
 
 async def http_error(request: Request, exc: Exception) -> Response:
@@ -47,7 +48,7 @@ async def validation_error(request: Request, exc: Exception) -> Response:
     )
 
 
-ERROR_STATUS: dict[type[ServiceError], int] = {
+ERROR_STATUS: Final[Mapping[type[ServiceError], int]] = {
     NotFoundError: 404,
     ConflictError: 409,
 }

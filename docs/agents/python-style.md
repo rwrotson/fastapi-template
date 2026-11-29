@@ -4,8 +4,22 @@
 
 - Use absolute `app.` imports; Ruff bans relative imports.
 - Import a module or package whose name starts with `_` only from modules in the same package and its subpackages.
-- MyPy runs with `strict = true` and the Pydantic plugin over `src/`, `tests/`, `migrations/`, and `docs/`. All new code must have complete type annotations. Prefer `X | Y` over `Optional[X]`.
 - Frozen models used as default argument values are registered in `[tool.ruff.lint.flake8-bugbear] extend-immutable-calls` in `pyproject.toml`.
+
+## Typing
+
+- MyPy runs with `strict = true`, `explicit-override`, and the Pydantic plugin over `src/`, `tests/`, `migrations/`, and `docs/`. All new code must have complete type annotations. Prefer `X | Y` over `Optional[X]`.
+- Annotate every module-level and class-level `UPPER_CASE` constant as `Final[T]` with an explicit type, never bare `Final`. Give constant collections a read-only type (`Mapping`, `tuple`, `frozenset`), because `Final` only prevents rebinding.
+- Mark concrete classes that are not extension points with `@final`: dataclasses, adapters, leaf errors, middleware. Leave base errors, `Protocol` ports, Pydantic models, and ORM models open.
+- Decorate every method that overrides a base class method with `@override`; MyPy enforces this.
+- Define service ports as `Protocol` classes, not ABCs. Return `Self` from `__aenter__` and fluent methods.
+- Use PEP 695 syntax: `class Spec[T]`, `def get[T]`, and `type Alias = ...`. Do not declare `TypeVar` or `TypeAlias`.
+- Use `Literal` for closed sets of values and `assert_never` in the final branch of a `match` or `if` chain over them.
+- Declare FastAPI dependencies as `Annotated[T, Depends(...)]` and reuse module-level aliases.
+- Import optional drivers under `TYPE_CHECKING`. Use `cast("T", value)` only where narrowing is impossible.
+- Use `TypeIs` for custom narrowing functions and `Never` as the return type of functions that always raise.
+- Prefer `object` over `Any`; use `Any` only at untyped library boundaries.
+- Import abstract collection types (`Callable`, `Iterator`, `Mapping`, `Sequence`) from `collections.abc`, not `typing`.
 
 ## Python Formatting
 

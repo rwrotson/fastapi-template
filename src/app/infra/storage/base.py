@@ -4,7 +4,7 @@ from collections.abc import Awaitable, Callable
 from contextlib import AsyncExitStack
 from dataclasses import dataclass
 from importlib import import_module
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, Final, cast, final
 
 import structlog
 
@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 
+@final
 class StorageNotConfiguredError(RuntimeError):
     """Indicate that a requested storage backend has no configuration."""
 
@@ -29,6 +30,7 @@ class StorageNotConfiguredError(RuntimeError):
         super().__init__(f"{backend} is not configured")
 
 
+@final
 class StorageUnavailableError(RuntimeError):
     """Indicate that a configured storage backend cannot be reached."""
 
@@ -37,6 +39,7 @@ class StorageUnavailableError(RuntimeError):
         super().__init__(f"{backend} is unavailable")
 
 
+@final
 @dataclass(frozen=True, slots=True)
 class StorageHandle:
     """A client and its backend-specific lifecycle operations."""
@@ -60,6 +63,7 @@ class StorageHandle:
         return cls(acquire=acquire, check=check, close=close)
 
 
+@final
 @dataclass(frozen=True, slots=True)
 class BackendSpec[T]:
     """Identify an optional backend and its client factory."""
@@ -70,40 +74,47 @@ class BackendSpec[T]:
     optional_imports: frozenset[str]
 
 
-POSTGRES_RAW: BackendSpec[AsyncConnectionPool] = BackendSpec(
+POSTGRES_RAW: Final[BackendSpec[AsyncConnectionPool]] = BackendSpec(
     "postgres_raw",
     "postgres-raw",
     "app.infra.storage.postgres_raw",
     frozenset({"psycopg", "psycopg_pool"}),
 )
-POSTGRES_ORM: BackendSpec[async_sessionmaker[AsyncSession]] = BackendSpec(
+POSTGRES_ORM: Final[BackendSpec[async_sessionmaker[AsyncSession]]] = BackendSpec(
     "postgres_orm",
     "postgres-orm",
     "app.infra.storage.postgres_orm",
     frozenset({"sqlalchemy", "psycopg"}),
 )
-CLICKHOUSE: BackendSpec[AsyncClient] = BackendSpec(
+CLICKHOUSE: Final[BackendSpec[AsyncClient]] = BackendSpec(
     "clickhouse",
     "clickhouse",
     "app.infra.storage.clickhouse",
     frozenset({"clickhouse_connect"}),
 )
-MONGODB: BackendSpec[AsyncMongoClient[dict[str, object]]] = BackendSpec(
+MONGODB: Final[BackendSpec[AsyncMongoClient[dict[str, object]]]] = BackendSpec(
     "mongodb",
     "mongodb",
     "app.infra.storage.mongodb",
     frozenset({"pymongo"}),
 )
-REDIS: BackendSpec[Redis] = BackendSpec(
+REDIS: Final[BackendSpec[Redis]] = BackendSpec(
     "redis",
     "redis",
     "app.infra.storage.redis",
     frozenset({"redis"}),
 )
 
-BACKENDS: tuple[BackendSpec[object], ...] = (POSTGRES_RAW, POSTGRES_ORM, CLICKHOUSE, MONGODB, REDIS)
+BACKENDS: Final[tuple[BackendSpec[object], ...]] = (
+    POSTGRES_RAW,
+    POSTGRES_ORM,
+    CLICKHOUSE,
+    MONGODB,
+    REDIS,
+)
 
 
+@final
 class StorageManager:
     """Own configured clients without requiring any backend by default."""
 

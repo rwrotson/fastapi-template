@@ -1,5 +1,5 @@
 from types import TracebackType
-from typing import Self
+from typing import Self, final
 from uuid import UUID
 
 from sqlalchemy import String
@@ -20,6 +20,7 @@ class NoteRow(Base):
     content: Mapped[str] = mapped_column(String(500), nullable=False)
 
 
+@final
 class PostgresNoteRepository:
     """Persist notes through a request-scoped SQLAlchemy session."""
 
@@ -39,6 +40,7 @@ class PostgresNoteRepository:
         return Note(id=row.id, content=row.content) if row is not None else None
 
 
+@final
 class PostgresNoteUnitOfWork:
     """Commit note changes explicitly and roll back uncommitted changes on exit."""
 

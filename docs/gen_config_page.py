@@ -2,7 +2,7 @@ import html
 import json
 import re
 from collections.abc import Iterator
-from typing import TypeAliasType
+from typing import Final, TypeAliasType
 
 import mkdocs_gen_files
 from pydantic import BaseModel, SecretStr
@@ -10,13 +10,13 @@ from pydantic.fields import FieldInfo
 
 from app.config.settings import Settings, env_fields, nested_model
 
-PREFIX = "APP_"
+PREFIX: Final[str] = "APP_"
 
-DOCKER_VARIABLES = [
+DOCKER_VARIABLES: Final[tuple[tuple[str, str, str], ...]] = (
     ("IMAGE_REF", "fastapi-app:dev", "Image that `compose.yml` runs; use a released GHCR tag"),
     ("APP_PORT", "8000", "Host port bound on 127.0.0.1"),
     ("FORWARDED_ALLOW_IPS", "*", "Proxies uvicorn trusts for `X-Forwarded-*` headers"),
-]
+)
 
 
 def type_name(field: FieldInfo) -> str:
