@@ -31,6 +31,7 @@ uv run poe quick         # lint, lint-imports, typecheck
 uv run poe test-fast     # tests without coverage
 uv run --all-extras --group docs properdocs build --strict
 uv run pre-commit install
+uv run poe agent-docs <path>   # agent docs (docs/agents/) that apply to a path
 ```
 
 Tests run in parallel (pytest-xdist) and in random order (pytest-randomly prints the seed; reproduce a failure with `uv run poe test-fast -p randomly --randomly-seed=<seed>`). Sockets are blocked (pytest-socket). Integration tests need a migrated database and are collected only with `--live`: run `APP_POSTGRES_ORM__DSN=... uv run poe test-live`. Without the variable, `test-live` fails with a usage error; `poe test` does not collect them.

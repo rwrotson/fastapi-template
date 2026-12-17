@@ -24,10 +24,11 @@ uv run poe test-live        # tests/integration (--live) against PostgreSQL; nee
 uv run poe fmt              # ruff format . (rewrites files)
 uv run poe migrate          # alembic upgrade head
 uv run poe audit            # pip-audit over locked dependencies
+uv run poe agent-docs <path>  # list the agent docs that apply to a path
 uv run --all-extras --group docs properdocs build --strict
 ```
 
-Others: `fmt-check`, `lint`, `lint-imports`, `typecheck`, `test`, `docs` (see `[tool.poe.tasks]` in `pyproject.toml`).
+Others: `fmt-check`, `lint`, `lint-imports`, `typecheck`, `test`, `docs` (see `[tool.poe.tasks]` in `pyproject.toml`). Repository tooling scripts live in `scripts/`.
 
 If the default uv cache is not writable (for example, in an agent sandbox) and dependencies are synced, run `UV_CACHE_DIR=<writable tmp dir> uv run --offline poe check`. A failed loopback request from a sandbox does not prove that a local server is down.
 
@@ -74,7 +75,7 @@ If the default uv cache is not writable (for example, in an agent sandbox) and d
 
 ### Typing
 
-- MyPy runs with `strict = true`, `explicit-override`, and the Pydantic plugin over `src/`, `tests/`, `migrations/`, and `docs/`. All new code must have complete type annotations. Prefer `X | Y` over `Optional[X]`.
+- MyPy runs with `strict = true`, `explicit-override`, and the Pydantic plugin over `src/`, `tests/`, `migrations/`, `docs/`, and `scripts/`. All new code must have complete type annotations. Prefer `X | Y` over `Optional[X]`.
 - Annotate every module-level and class-level `UPPER_CASE` constant as `Final[T]` with an explicit type, never bare `Final`. Give constant collections a read-only type (`Mapping`, `tuple`, `frozenset`), because `Final` only prevents rebinding.
 - Mark concrete classes that are not extension points with `@final`: dataclasses, adapters, leaf errors, middleware. Leave base errors, `Protocol` ports, Pydantic models, and ORM models open.
 - Decorate every method that overrides a base class method with `@override`; MyPy enforces this.

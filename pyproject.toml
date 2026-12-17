@@ -133,7 +133,7 @@ fail_under = 95
 python_version = "3.14"
 mypy_path = "src"
 explicit_package_bases = true
-files = ["src", "tests", "migrations", "docs"]
+files = ["src", "tests", "migrations", "docs", "scripts"]
 exclude_gitignore = true
 strict = true
 disallow_any_unimported = true
@@ -219,6 +219,7 @@ select = [
 ]
 "migrations/**" = ["ERA"]
 "docs/**" = ["T20"]
+"scripts/**" = ["T20"]
 # Banned-API ownership: only these places may use the APIs banned below.
 "src/app/config/**" = ["TID251"]
 "src/app/core/logging.py" = ["TID251"]
@@ -459,6 +460,7 @@ typecheck = "mypy"
 test = "pytest --cov"
 test-fast = "pytest"
 migrate = "alembic upgrade head"
+agent-docs = "python scripts/agent_docs.py"
 docs = "properdocs serve"
 quick = ["lint", "lint-imports", "typecheck"]
 check = ["fmt-check", "lint", "lint-imports", "typecheck", "test"]
