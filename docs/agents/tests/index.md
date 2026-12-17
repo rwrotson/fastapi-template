@@ -1,4 +1,6 @@
-# Tests
+# tests
+
+Unit, contract, and integration tests.
 
 - `tests/` mirrors the layers: `services/`, `api/`, `infra/`, `core/`, `config/`, plus `contracts/` and `integration/`.
 - Tests run in parallel (pytest-xdist) and in random order (pytest-randomly); warnings are errors and each test has a 30-second timeout. `poe test` enforces 95% branch coverage. Reproduce an order-dependent failure serially with `uv run pytest -n 0 -p randomly --randomly-seed=<seed>`, using the seed pytest prints; under xdist the seed alone does not reproduce the order.

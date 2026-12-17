@@ -73,7 +73,7 @@ uv run poe docs         # serve the docs locally (ProperDocs)
 uv run pre-commit install
 ```
 
-Claude Code hooks in `.claude/` format and autofix the Python file just edited and run `poe quick` at the end of a turn when Python files changed. Personal overrides go in `.claude/settings.local.json`, which is git-ignored.
+[AGENTS.md](AGENTS.md) holds the rules for coding agents; area rules live in `docs/agents/`, which mirrors the repository tree. Claude Code hooks in `.claude/` format and autofix the Python file just edited and run `poe quick` at the end of a turn when Python files changed. Personal overrides go in `.claude/settings.local.json`, which is git-ignored.
 
 ## Docs
 

@@ -1,4 +1,6 @@
-# Migrations
+# migrations
+
+The Alembic environment for the PostgreSQL ORM models.
 
 - `migrations/` is the optional Alembic environment for the `postgres-orm` extra; it covers only PostgreSQL ORM models. `alembic.ini` points to it, and mypy checks it.
 - ORM models inherit from `app.infra.storage.models.Base` and are imported in `migrations/env.py`.

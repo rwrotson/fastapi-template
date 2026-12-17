@@ -1,4 +1,6 @@
-# GitHub
+# .github
+
+CI/CD workflows, releases, Dependabot, and pre-commit hooks.
 
 - `.github/workflows/ci.yml` triggers on push/PR to `main` and `dev` and is reusable via `workflow_call`. Workflow permissions are `contents: read`; actions are pinned to commit SHAs. Parallel jobs:
     - **`quality`** — `poe fmt-check`, `poe lint`, `poe lint-imports`, `poe typecheck`.

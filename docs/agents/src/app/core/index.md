@@ -1,4 +1,6 @@
-# Core
+# core layer
+
+Logging, middleware, problem details, metrics, and tracing.
 
 - `src/app/core/` holds operational support and imports no business, HTTP-router, or infrastructure code.
 - `logging.py`: `configure_logging()` routes stdlib and structlog records to stdout as JSON or console output and adds OpenTelemetry trace and span IDs. Lifespan calls it, so tests restore logging state.

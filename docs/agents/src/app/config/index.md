@@ -1,4 +1,6 @@
-# Config
+# config layer
+
+Pydantic Settings and environment loading.
 
 - `src/app/config/settings.py` defines `Settings` (Pydantic Settings): defaults in code, `APP_*` environment variables, and `.env`. Nested models use `__` (`APP_REDIS__DSN`).
 - Storage settings are optional nested models; a backend is enabled when its DSN (or ClickHouse host) is set. Secrets are `SecretStr`.
